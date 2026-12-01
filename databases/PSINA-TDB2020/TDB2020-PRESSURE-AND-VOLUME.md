@@ -20,7 +20,8 @@ The effect of T comes from one place, chosen by the record:
 | log K with dV (also 0), with or without `dr_volume_constant` | no volume method | constant V0 = (dV - sum nu_i V_i) / nu from the chain at 25 C, if every other species has a volume |
 | log K without dV, or a species of the reaction without a volume | no volume method | V = 0 and G does not change with P: a link of the chain is missing, no effect of P |
 | a model in P (log K model or table in P) | no volume method | dG/dP of the reaction, at T and P |
-| dV with `dr_volume_constant`, or a model in P | own volume | from the reaction; the own volume is not used (warning V2-MTH-031) |
+| a model in P | own volume | from the reaction; the own volume is not used (warning V2-MTH-031) |
+| log K with dV (with or without `dr_volume_constant`) | own volume | its own V (warning V2-MTH-032 if dV gives another volume at 25 C) |
 
 A gas among the reactants (CO2(g), O2(g), H2(g), ...) enters in its standard state, the ideal gas at 1 bar, as log K
 has it.
