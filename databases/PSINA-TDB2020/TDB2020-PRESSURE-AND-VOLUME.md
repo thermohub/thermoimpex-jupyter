@@ -17,7 +17,7 @@ The effect of T comes from one place, chosen by the record:
 | Reaction | Substance | V of the substance |
 | --- | --- | --- |
 | log K only (no method in P) | own volume (`mv_constant`, HKF) | its own V; G = the reaction at the data pressure + its own V term |
-| log K only | no volume method | not defined (warning V2-MTH-030 if the reaction gives dV) |
+| log K only | no volume method | V = 0 and G does not change with P: no volume in the chain, no effect of P (warning V2-MTH-030 if the reaction gives dV) |
 | method in P (`dr_volume_constant` with dV, a log K model or table in P) | no volume method | dG/dP of the reaction |
 | method in P | own volume | dG/dP of the reaction; the own volume is not used (warning V2-MTH-031) |
 
@@ -40,7 +40,7 @@ and no dV on its reaction. Under pressure this changes G of such solids (in that
 - 131 reactions, all `logk_3_term_extrap`; 19 give dCp. Two give dV with `dr_volume_constant`: H2PO4- (2.562 J/bar)
   and H3PO4(aq) (4.262 J/bar).
 - 31 solids: reaction + `mv_constant` (their own V; kept). 11 more solids also have their own Cp method.
-- 96 aqueous species: log K only, so V is not defined. 10 aqueous species have HKF parameters.
+- 96 aqueous species: log K only, so V = 0 and G does not change with P. 10 aqueous species have HKF parameters.
 - ThermoFun 2.1.0 gives no V2-MTH-030 or V2-MTH-031 for this file.
 
 ## To decide before the next release
@@ -57,7 +57,7 @@ and no dV on its reaction. Under pressure this changes G of such solids (in that
    - give HKF parameters on the species,
    - state that the data hold at the saturation pressure of water only.
 
-   With log K only, V is not defined, and G does not change with P.
+   With log K only, V = 0 and G does not change with P (an unknown volume counts as 0, as in GEMS).
 4. Gases in reactions: nothing to do (standard state). Check that the gases' own records are used only as species of
    the gas phase.
 5. Give T and P limits on the records, so that values outside them carry a range note.
