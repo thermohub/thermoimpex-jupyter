@@ -39,7 +39,7 @@ and no dV on its reaction. Under pressure this changes G of such solids (in that
 ## The TDB 2020 subset bundled with ThermoFun (`PsiTDB2020-subset-thermofun.json`)
 
 - 131 reactions, all `logk_3_term_extrap`; 19 give dCp. Two give dV with `dr_volume_constant`: H2PO4- (2.562 J/bar)
-  and H3PO4(aq) (4.262 J/bar); their species get a constant V (30.0 and 47.0 cm3/mol).
+  and H3PO4(aq) (4.262 J/bar); their species get a constant V (31.0 and 48.0 cm3/mol).
 - 31 solids: reaction + `mv_constant` (their own V; kept). 11 more solids also have their own Cp method.
 - 96 aqueous species: log K without dV, so V = 0 and G does not change with P. 10 aqueous species have HKF parameters.
 - ThermoFun 2.1.0 gives no V2-MTH-030 or V2-MTH-031 for this file.
@@ -60,7 +60,8 @@ and no dV on its reaction. Under pressure this changes G of such solids (in that
 
    With dV on the reaction (0 is a value), the species gets a constant V0 from the chain at 25 C. Without dV, V = 0 and
    G does not change with P (an unknown volume counts as 0, as in GEMS). For V = 0 in GEMS, ThermoMatch writes
-   dV = sum nu_i V_i: in ThermoFun that also gives V0 = 0.
+   dV = sum nu_i V_i of the records: ThermoFun takes the same record volumes in the chain, so V0 = 0 too (Al(OH)4-
+   of the current release). The 2025 project 3psina25 still has dV = 0 there (from an earlier export) and needs a refresh.
 4. Gases in reactions: nothing to do (standard state). Check that the gases' own records are used only as species of
    the gas phase.
 5. Give T and P limits on the records, so that values outside them carry a range note.
